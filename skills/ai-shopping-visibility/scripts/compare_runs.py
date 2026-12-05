@@ -9,7 +9,7 @@ format (one row per query and assistant):
 
 brand_named takes one of:
   yes          named as an option
-  sometimes    named in one of two runs (variance check); counts as half
+  sometimes    named in some runs but not all (variance check); counts as half
   no           not named
   no-overview  Google showed no AI Overview for this query
   not-run      the assistant couldn't be run (or the API call failed)

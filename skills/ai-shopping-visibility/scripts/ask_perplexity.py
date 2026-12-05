@@ -170,7 +170,7 @@ def to_rows(records: list[dict], brand: str, competitors: list[str], store_domai
         parsed = rec["parsed"]
         text = parsed["answer"]
         domains = [domain(s["url"]) for s in parsed["sources"]]
-        failed = "error" in rec.get("raw", {}) or not text
+        failed = bool(rec.get("raw", {}).get("error")) or not text  # the Agent API sends "error": null on success
         brand_hit = bool(mentions(text, [brand])) if brand else False
         position = first_position(text, brand) if brand_hit else None
         named = "not-run" if failed else ("yes" if brand_hit else "no")

@@ -5,11 +5,11 @@ when_to_use: does ChatGPT recommend my products, why does ChatGPT recommend my c
 argument-hint: "[audit | monitor] [store URL or nothing]"
 metadata:
   octocrew:
-    version: 0.1.0
+    version: 0.2.0
     stage: traffic
     reads: [brand, store-facts, catalog, customers, competitors, learnings]
     writes: [assets]
-    optional-keys: [PERPLEXITY_API_KEY]
+    optional-keys: [PERPLEXITY_API_KEY, TREG_TOKEN]
 ---
 
 # AI shopping visibility
@@ -114,10 +114,31 @@ Perplexity's pricing page. The script saves raw answers with sources as JSON and
 run-log CSV with mentions pre-filled. Read the answers yourself before trusting the
 pre-fill: a brand mentioned as "unlike X" is not a recommendation.
 
+**Paid path, ChatGPT and Perplexity through treg.** With `TREG_TOKEN` set (treg.to: one
+token, billed per call to a prepaid balance), run
+`python3 ${CLAUDE_SKILL_DIR}/scripts/ask_treg.py ./campaigns/ai-visibility/query-set.csv --brand "<store name>" --store-domain <domain> --competitors "<a>,<b>" --country <market> --out ./campaigns/ai-visibility/runs/`.
+It asks for the ChatGPT web answer a logged-out shopper sees, with its sources, and the
+Perplexity API answer, each query three times, and writes one run-log CSV per assistant
+with `yes`, `sometimes` or `no` already folded from the runs. Run `--dry-run` first and
+tell the owner the number of calls and the estimate: 20 queries × 3 runs × 2 assistants is
+120 calls, about $0.25 at the charges in the facts file (the script's estimate is the
+upper end, about $0.96). Read the answers before trusting the pre-fill, as above. This
+path covers ChatGPT without a browser; Google, Gemini and Copilot stay by hand.
+
 **Variance check.** Run the five highest-value queries (usually `best-for` for the hero
 product, and the main `vs`) twice in each assistant. If the store appears in one run of
 two, record it as "sometimes" and count it as half. This costs ten minutes and stops one
-lucky answer from deciding the report. In the run log, `brand_named` is one of `yes`,
+lucky answer from deciding the report. `ask_treg.py` runs every query three times and
+does this for you.
+
+What three runs showed in one test (2026-12-05, a B2B services brand, 10 questions × 3
+runs per assistant): ChatGPT's web answer flipped between named and not named on 3 of 10
+questions; Perplexity's API answer on none. The two assistants also disagreed with each
+other (one question: ChatGPT named the brand 3 of 3 times, Perplexity 0 of 3). So run
+ChatGPT more than once on every query when a script can, report each assistant apart,
+and never blend them into one rate.
+
+In the run log, `brand_named` is one of `yes`,
 `sometimes`, `no`, `no-overview` or `not-run` (definitions in `references/query-set.md`).
 
 ### 3. Read the answers
@@ -274,7 +295,9 @@ Add one line to `assets.md` per report.
 The free path does the whole job: assistants by hand, the agent's own web access, the
 store's own Search Console if it has one. We use the Perplexity API to run the set
 without typing it in: it adds dated, repeatable answers with sources as JSON; it costs
-per call; the free fallback is running Perplexity by hand. Details are in `TOOLS.md` at
+per call; the free fallback is running Perplexity by hand. treg.to does the same for
+ChatGPT's web answer and Perplexity with one token, three runs per query, a fraction of
+a cent per answer; the free fallback is asking both by hand. Details are in `TOOLS.md` at
 the pack root.
 
 ## What's next

@@ -15,6 +15,7 @@ These are the tools Alina and the Octocrew team use. We have no paid relationshi
 | Competitor ads | Meta Ad Library | Every active ad a brand runs on Facebook and Instagram | Free | Same, it's public |
 | Ad results | Meta Marketing API (read) | Spend, ROAS, CTR and frequency by ad | Free with an ad account | Ads Manager CSV export |
 | Email | Klaviyo API | Flow and campaign results; drafts staged as templates | Free tier, then plans | Klaviyo CSV exports; paste the copy |
+| Agent and search visibility | treg.to (one token for ChatGPT and Perplexity answers, Serper Google Shopping, Exa, Firecrawl, DataForSEO) | ChatGPT's web answer and Perplexity's, three runs per query, for `/ai-shopping-visibility` | Pay per call, about $0.004 per query and run for both assistants | Asking assistants by hand |
 | Research and AI answers | Perplexity API (Agent API; the older Sonar endpoint is deprecated) | Cited web answers; one of the assistants checked by `/ai-shopping-visibility` | Pay per call | The agent's own web search; asking assistants by hand |
 | Keyword data | Ahrefs | Search volume, difficulty and competitor rankings | Paid plans | Google autocomplete, Search Console |
 | Images | Gemini image models (Google AI Studio) | Product scenes and ad images from your product photos | Pay per image, small free tier | Your own photos; the skill writes the shot list |
@@ -37,6 +38,7 @@ PAGESPEED_API_KEY=
 META_ACCESS_TOKEN=
 KLAVIYO_API_KEY=
 PERPLEXITY_API_KEY=
+TREG_TOKEN=
 GEMINI_API_KEY=
 YOUTUBE_API_KEY=
 ```

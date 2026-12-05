@@ -39,6 +39,11 @@ a French press if I don't like bitter coffee" is an assistant query.
 - No query names the store, except `vs` and `is-good`. Otherwise you only measure
   whether the assistant can repeat the name you gave it.
 - One market and language per set. A UK set is a second set, not extra rows.
+- Don't build the set only from topics the store already has pages on. Assistants find
+  those pages, so a set drawn from them shows where the store is already visible and
+  says little about where buyers ask and it is absent. Take at least a third of the
+  queries from buyer questions with no store page yet (`customers.md`, the roundups that
+  name competitors, Search Console queries with impressions and no clicks).
 - Freeze the set after the baseline. A new idea goes in `query-ideas.md` and joins at the
   next quarterly re-baseline, never in a scheduled run.
 
@@ -89,7 +94,8 @@ competitors_named, store_cited, cited_domains, wrong_facts, notes`
 
 - `brand_named`: one of
   - `yes`: the store or one of its products is named as an option;
-  - `sometimes`: named in one of two runs of the variance check (counts as half);
+  - `sometimes`: named in some runs but not all (one of two by hand, one or two of
+    three with `ask_treg.py`); counts as half;
   - `no`: not named;
   - `no-overview`: Google showed no AI Overview for this query;
   - `not-run`: the assistant couldn't be run, or the API call failed.

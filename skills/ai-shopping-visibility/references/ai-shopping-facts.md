@@ -1,8 +1,8 @@
-last-verified: 2026-11-26 · ttl-days: 90 · refresh: open chatgpt.com/merchants and help.openai.com "improving the visibility of your store in ChatGPT shopping"; developers.openai.com/api/docs/bots; developers.google.com/search/docs/appearance/ai-features; search "Universal Commerce Protocol AI Mode checkout merchants"; about.ads.microsoft.com blog "Conversations that Convert: Copilot Checkout and Brand Agents" and search "Copilot Checkout" for later news; docs.perplexity.ai/guides/bots; docs.perplexity.ai/api-reference/agent-post; newsroom.paypal-corp.com "PayPal and Perplexity Launch Instant Buy" and search "Perplexity merchant program shopping"; searchengineland.com "Google opens native AI checkout to eligible Shopify merchants"
+last-verified: 2026-11-26 · ttl-days: 90 · refresh: open chatgpt.com/merchants and help.openai.com "improving the visibility of your store in ChatGPT shopping"; developers.openai.com/api/docs/bots; developers.google.com/search/docs/appearance/ai-features; search "Universal Commerce Protocol AI Mode checkout merchants"; about.ads.microsoft.com blog "Conversations that Convert: Copilot Checkout and Brand Agents" and search "Copilot Checkout" for later news; docs.perplexity.ai/guides/bots; docs.perplexity.ai/api-reference/agent-post; newsroom.paypal-corp.com "PayPal and Perplexity Launch Instant Buy" and search "Perplexity merchant program shopping"; searchengineland.com "Google opens native AI checkout to eligible Shopify merchants"; treg.to/llms.txt and treg.to/catalog/endpoints/<id> for the two endpoints in the treg section (price, input limits)
 
 # How AI shopping answers work (as of the date above)
 
-Load this before the fix list and before running `scripts/ask_perplexity.py`. Each line
+Load this before the fix list and before running `scripts/ask_perplexity.py` or `scripts/ask_treg.py`. Each line
 names its source and the date it was read. If a line is past its TTL, re-check it before
 you tell a store owner to act on it. These programs change every few months.
 
@@ -103,3 +103,21 @@ Every assistant now reads product data from two places: a feed or platform integ
 (Merchant Center, Shopify's catalog, merchant programs) and the open web (the store's
 pages, plus reviews, forums and articles about it). Checkout inside the assistant is
 moving fast and is US-first; discovery is what a small store can act on today.
+
+## treg (for `scripts/ask_treg.py`)
+
+- treg.to: one token for many tool endpoints; each call is billed to the team's prepaid
+  balance; the catalog (`/catalog/search`, `/catalog/endpoints/<id>`) is free and needs
+  no token, so prices can be read before spending (treg.to/llms.txt, read 2026-12-05).
+- `treg.ai-search.chatgpt.scrape`: the ChatGPT answer with web search and its sources,
+  by country; routed over two providers, $0.0028-0.004 per answer (catalog, read
+  2026-12-05). Charged $0.0028 per answer in a 30-answer run on 2026-12-05; the answer
+  reported model `gpt-6`. It is the web answer, not a logged-in user's: no memory, no
+  shopping cards guaranteed.
+- `perplexity.web.answer.fast`: Perplexity's Agent API answer with web search, relayed
+  as is; `max_steps` must be 1, `max_output_tokens` at most 512; settles at Perplexity's
+  reported cost, about $0.0014 per answer on 2026-12-05 (catalog reserves $0.01). The
+  answer carries `"error": null` when it succeeded: check its value, not whether the
+  key exists.
+- The script sends `X-Treg-Route-Max-Cost` and `X-Treg-Route-Waterfall: 0` so a routed
+  call pays for one provider at most (treg.to/skill.md, read 2026-12-05).
